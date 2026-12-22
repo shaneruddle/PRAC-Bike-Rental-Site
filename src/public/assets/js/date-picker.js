@@ -143,10 +143,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     ? { from: from, to: to, bike_page: source, bike: bike }
                     : { from: from, to: to, bike_page: bike || 'home' });
             }
+            // bike=<slug> makes the engine open that bike's form instead of the full list.
             // Redirect to the booking engine in bike mode: from/to dates + times (no location at
             // this stage). UTM-tagged so enquiries/bookings are attributed to the bike site in the
             // CRM (the engine stores utm_source on every enquiry) and in GA4.
-            window.location.href = `https://app.pattayarentacar.com/rent-a-bike?from=${from}&to=${to}&pickupTime=${pickupTime}&dropoffTime=${dropoffTime}&utm_source=pattayarentabike&utm_medium=site_handoff${content ? `&utm_content=${encodeURIComponent(content)}` : ''}`;
+            window.location.href = `https://app.pattayarentacar.com/rent-a-bike?from=${from}&to=${to}&pickupTime=${pickupTime}&dropoffTime=${dropoffTime}&utm_source=pattayarentabike&utm_medium=site_handoff${bike ? `&bike=${encodeURIComponent(bike)}` : ''}${content ? `&utm_content=${encodeURIComponent(content)}` : ''}`;
         }
 
         document.getElementById('dp-apply').addEventListener('click', () => {
